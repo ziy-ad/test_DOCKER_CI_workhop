@@ -1,0 +1,17 @@
+name: Multi-Job Pipeline
+on: push
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: gcc src/main.c -o program
+      - run: ./program backend
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: gcc src/main.c -o program
+      - run: ./program frontend

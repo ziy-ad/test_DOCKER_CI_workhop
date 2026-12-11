@@ -1,0 +1,13 @@
+name: C Build with Environment Variables
+on: push
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      PROJECT_NAME: ZeroOps Workshop
+      AUTHOR: Workshop Participant
+    steps:
+      - uses: actions/checkout@v4
+      - run: gcc src/main.c -o program
+      - run: ./program

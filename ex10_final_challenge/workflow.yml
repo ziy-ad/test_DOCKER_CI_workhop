@@ -1,0 +1,23 @@
+name: Final C CI Challenge
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+env:
+  PROJECT_NAME: ZeroOps
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Print project
+        run: 'echo "Project: $PROJECT_NAME"'
+      - name: Build C program
+        run: gcc src/main.c -o program
+      - name: Test program output
+        run: test "$(./program)" = "C CI tests passed"
+      - name: Report success
+        run: echo "Pipeline success!"

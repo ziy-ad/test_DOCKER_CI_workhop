@@ -1,0 +1,14 @@
+name: Pull Request and Main Build
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: gcc src/main.c -o program
+      - run: ./program
